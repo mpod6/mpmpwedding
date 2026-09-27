@@ -2,4 +2,4 @@
 title: Registry
 ---
 
-this is gonna take some work, mostly because apis always break
+This section of the site is still under construction. 
