@@ -16,7 +16,7 @@ description: August 28, 2027 · The Estate at Three Village Inn · Stony Brook, 
     object-fit:contain;
   "
 />
-  <p class="hero-eyebrow">The Wedding of</p>
+  <p class="hero-eyebrow">Together with their Families</p>
   <h1 class="hero-names">Marisa <span class="amp">&amp;</span> Max</h1>
   <p class="hero-invite">joyfully invite you to celebrate with them</p>
   <p class="hero-date">Saturday, August 28, 2027</p>
