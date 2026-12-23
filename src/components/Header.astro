@@ -20,6 +20,7 @@ const current = (href: string) => (href === path ? "page" : undefined)
       {NAV.map((l) => (
         <li>
           <a href={l.href} aria-current={current(l.href)}>
+            {current(l.href) && <span class="nav-mark" />}
             {l.text}
           </a>
         </li>
@@ -42,6 +43,9 @@ const current = (href: string) => (href === path ? "page" : undefined)
         setOpen(false)
         button.focus()
       }
+    })
+    document.addEventListener("click", (e) => {
+      if (!(e.target as Element).closest(".masthead")) setOpen(false)
     })
   }
 </script>

@@ -11,6 +11,7 @@
   --burgundy: #7e100b;
   --burgundy-dark: #4f0a07;
   --wheat: #e5dcbe;
+  --glide: cubic-bezier(0.19, 1, 0.22, 1); /* quick to start, long to settle */
   --column: 42rem;
   --wide: 58rem;
   color-scheme: light;
@@ -24,6 +25,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 4.5rem; /* clears the pinned menu bar */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -51,7 +53,7 @@ main:focus {
   position: absolute;
   left: 1rem;
   top: -4rem;
-  z-index: 1;
+  z-index: 20;
   padding: 0.6rem 1rem;
   background: var(--burgundy);
   color: var(--paper);
@@ -61,18 +63,18 @@ main:focus {
 }
 
 /* ── Header ─────────────────────────────────────────────────────────────── */
+/* "contents" lets the nav stay pinned for the whole page, not just the header. */
 .masthead {
-  max-width: var(--wide);
-  margin: 0 auto;
-  padding: 2rem 1.25rem 1.1rem;
-  border-bottom: 1px solid var(--line);
-  text-align: center;
+  display: contents;
 }
-
 .wordmark {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.4rem;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 1.8rem 1.25rem 0;
   color: var(--ink);
   text-decoration: none;
 }
@@ -82,8 +84,6 @@ main:focus {
 .wordmark-date,
 .masthead nav,
 .site-footer,
-.cta-button,
-.card,
 .schedule-day,
 .tl-time {
   font-family: var(--font-header);
@@ -101,74 +101,175 @@ main:focus {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1.4rem;
-  margin-top: 0.8rem;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+  padding: 0.45rem 1rem;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
   font-size: 0.95rem;
   line-height: 1.4;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
+}
+.js .masthead nav {
+  position: sticky;
+  top: -1px;
+  z-index: 10;
 }
 .masthead ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  column-gap: 1.4rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .masthead nav a {
+  position: relative;
   display: block;
-  padding: 0.6rem 0 0.35rem;
+  padding: 0.55rem 0.8rem;
   color: var(--text);
   text-decoration: none;
-  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease;
 }
 .masthead nav a:hover,
 .masthead nav a[aria-current] {
   color: var(--burgundy);
-  border-bottom-color: currentColor;
+}
+/* A pen stroke under the current page. It slides along when you navigate. */
+.nav-mark {
+  position: absolute;
+  bottom: 0.4rem;
+  inset-inline: 0.8rem;
+  height: 1px;
+  background: var(--burgundy);
+}
+
+/* ── Buttons: cut like the invitation's card, square and plain, with lettering
+   in the same italic as the names. A pen stroke underlines the links on hover. ── */
+.masthead nav a.nav-rsvp,
+.prose a.cta-button,
+.prose a.card,
+.menu-button {
+  border: 1px solid var(--burgundy);
+  border-radius: 0;
+  font: italic 600 1.3rem/1.3 var(--font-header);
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: none;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s var(--glide);
+}
+.masthead nav a.nav-rsvp,
+.prose a.cta-button {
+  background: var(--burgundy);
+  color: #fffaf0;
+}
+.prose a.cta-button.outline,
+.menu-button {
+  background: none;
+  color: var(--burgundy);
+}
+.prose a.card {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--burgundy);
 }
 .masthead nav a.nav-rsvp,
 .menu-button {
-  padding: 0.5rem 1.2rem;
-  border: 1px solid var(--burgundy);
-  border-radius: 2rem;
-}
-.masthead nav a.nav-rsvp {
-  background: var(--burgundy);
-  color: var(--paper);
-}
-.masthead nav a.nav-rsvp:hover {
-  background: var(--burgundy-dark);
+  padding: 0.3rem 1.1rem 0.4rem;
+  font-size: 1.15rem;
 }
 .menu-button {
   display: none;
-  background: none;
-  color: var(--burgundy);
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: inherit;
   cursor: pointer;
+}
+.masthead nav a.nav-rsvp,
+.prose a.cta-button,
+.prose a.card {
+  position: relative;
+}
+:is(.nav-rsvp, .cta-button, .card)::after {
+  content: "";
+  position: absolute;
+  bottom: 0.45rem;
+  left: 50%;
+  width: min(2.5rem, 40%);
+  height: 1px;
+  background: currentColor;
+  translate: -50%;
+  scale: 0 1;
+  transition: scale 0.45s var(--glide);
+}
+.nav-rsvp::after {
+  bottom: 0.3rem;
+}
+@media (hover: hover) {
+  :is(.nav-rsvp, .cta-button, .card):hover::after {
+    scale: 1;
+  }
+  .masthead nav a.nav-rsvp:hover,
+  .prose a.cta-button:not(.outline):hover {
+    background: var(--burgundy-dark);
+    border-color: var(--burgundy-dark);
+  }
+  .prose a.cta-button.outline:hover,
+  .menu-button:hover {
+    background: var(--card);
+  }
+  .prose a.card:hover {
+    color: var(--burgundy);
+    border-color: var(--burgundy);
+  }
+}
+/* Outranks the ordinary link hover color, which would vanish on burgundy. */
+.prose a.cta-button:not(.outline):hover {
+  color: #fffaf0;
+}
+.menu-button[aria-expanded="true"] {
+  background: var(--wheat);
+}
+.masthead nav a.nav-rsvp:active,
+.prose a.cta-button:active,
+.menu-button:active,
+.prose a.card:active {
+  transform: translateY(1px);
+  transition-duration: 0.08s;
 }
 
 /* The homepage hero already carries the names. */
 @media (min-width: 60.01rem) {
-  .home .masthead {
-    padding-top: 1rem;
-  }
   .home .wordmark {
     display: none;
+  }
+  .home .masthead nav {
+    margin-top: 0;
   }
 }
 
 @media (max-width: 60rem) {
-  .js .masthead {
-    display: flex;
+  .masthead nav {
     flex-wrap: wrap;
+  }
+  .masthead ul {
+    flex-basis: 100%;
+  }
+  .js .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-block: 0.9rem;
-    text-align: left;
+    gap: 0.6rem;
+    padding: 0.5rem 1rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .js .wordmark {
+    margin: 0 auto 0 0;
+    padding: 0;
   }
   .js .wordmark-names {
     font-size: 1.6rem;
@@ -179,53 +280,64 @@ main:focus {
   .js .masthead nav {
     display: contents;
   }
-  .js .menu-button {
-    display: block;
-    order: 1;
-    margin-left: auto;
+  .js .menu-button,
+  .js .masthead nav a.nav-rsvp {
+    display: grid;
+    place-items: center;
     min-height: 2.75rem;
-    font: 600 0.95rem/1.4 var(--font-header);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    padding-block: 0.4rem 0.3rem;
   }
-  .js .masthead a.nav-rsvp {
-    order: 2;
-    margin-left: 0.6rem;
-    min-height: 2.75rem;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    letter-spacing: 0.1em;
-  }
+  /* A sheet that unrolls from under the masthead. */
   .js .masthead ul {
+    position: absolute;
+    top: calc(100% + 1px);
+    inset-inline: 0;
     display: none;
-    order: 3;
-    flex-basis: 100%;
-    padding-top: 0.8rem;
+    max-height: calc(100dvh - 100% - 1px); /* a phone held sideways can scroll it */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.3rem 1rem 0.5rem;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    clip-path: inset(0 0 100%);
+    transition:
+      clip-path 0.4s var(--glide),
+      display 0.4s allow-discrete;
   }
   .js .menu-button[aria-expanded="true"] ~ ul {
     display: block;
+    clip-path: inset(0);
+  }
+  @starting-style {
+    .js .menu-button[aria-expanded="true"] ~ ul {
+      clip-path: inset(0 0 100%);
+    }
+  }
+  .js .masthead li + li {
+    border-top: 1px solid var(--line);
   }
   .js .masthead ul a {
-    padding: 0.7rem 0;
-    border-bottom: 1px solid var(--line);
+    padding: 0.75rem 1rem;
     font-size: 1.05rem;
     letter-spacing: 0.1em;
+    text-align: center;
+  }
+  .js .nav-mark {
+    bottom: 0.55rem;
+    inset-inline: calc(50% - 1.25rem);
   }
 }
-
 @media (max-width: 30rem) {
   .js .masthead {
-    padding-inline: 1rem;
+    gap: 0.45rem;
+    padding-inline: 0.8rem;
   }
   .js .wordmark-names {
     font-size: 1.45rem;
   }
   .js .menu-button,
   .js .masthead nav a.nav-rsvp {
-    padding-inline: 0.75rem;
-  }
-  .js .masthead a.nav-rsvp {
-    margin-left: 0.4rem;
+    padding-inline: 0.85rem;
   }
 }
 
@@ -252,7 +364,6 @@ main {
   max-width: 100%;
   height: auto;
   margin-inline: auto;
-  border-radius: 6px;
 }
 
 .prose p {
@@ -280,9 +391,11 @@ main {
   text-underline-offset: 0.2em;
   overflow-wrap: break-word;
 }
-.prose a:hover {
-  color: var(--burgundy-dark);
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .prose a:hover {
+    color: var(--burgundy-dark);
+    text-decoration-color: currentColor;
+  }
 }
 
 h1,
@@ -325,7 +438,7 @@ h3 {
   letter-spacing: 0.1em;
   line-height: 1.35;
   text-transform: uppercase;
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 1rem;
 }
 .prose h3 {
   font-size: 1.45rem;
@@ -386,29 +499,10 @@ h3 {
   line-height: 1.8;
 }
 
-/* ── Buttons and cards ───────────────────────────────────────────────────── */
+/* ── Button and card layout ──────────────────────────────────────────────── */
 .prose a.cta-button {
   display: inline-block;
-  padding: 0.75rem min(2rem, 6vw);
-  background: var(--burgundy);
-  border: 1px solid var(--burgundy);
-  border-radius: 2.5rem;
-  color: var(--paper);
-  font-size: 1rem;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-  text-decoration: none;
-}
-.prose a.cta-button:hover {
-  background: var(--burgundy-dark);
-  color: var(--paper);
-}
-.prose a.cta-button.outline {
-  background: none;
-  color: var(--burgundy);
-}
-.prose a.cta-button.outline:hover {
-  background: var(--wheat);
+  padding: 0.65rem min(2.2rem, 7vw) 0.8rem;
 }
 .map-actions {
   display: flex;
@@ -434,18 +528,7 @@ h3 {
   display: grid;
   place-items: center;
   height: 100%;
-  padding: 1rem 0.5rem;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 1rem;
-  letter-spacing: 0.07em;
-  line-height: 1.4;
-  text-align: center;
-  text-decoration: none;
-}
-.prose a.card:hover {
-  border-color: var(--burgundy);
+  padding: 0.95rem 0.5rem 1.1rem;
 }
 .card p {
   margin: 0;
@@ -484,7 +567,7 @@ h3 {
   top: 50%;
   width: 1px;
   height: 100%;
-  background: var(--line);
+  background: rgb(126 16 11 / 0.3);
 }
 .tl-item:first-child::before {
   top: 75%;
@@ -538,12 +621,12 @@ h3 {
 
 /* ── Callouts and notices ────────────────────────────────────────────────── */
 .prose .callout {
+  border-radius: 0;
   margin: 1.2rem 0;
   padding: 1rem 1.25rem;
   background: var(--wheat);
   border: 0;
   border-left: 3px solid var(--burgundy);
-  border-radius: 0 6px 6px 0;
 }
 .prose .callout-title {
   color: var(--burgundy);
@@ -555,7 +638,7 @@ h3 {
   margin: 1rem 0;
   padding: 2rem 1.5rem;
   background: var(--wheat);
-  border-radius: 8px;
+  border: 1px solid var(--line);
   text-align: center;
 }
 .prose .notice p {
@@ -575,7 +658,6 @@ h3 {
   padding: 0 1.2rem;
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 8px;
 }
 .faq-item summary {
   padding: 0.8rem 0;
@@ -618,9 +700,129 @@ h3 {
   text-decoration: underline;
 }
 
+/* ── Motion ──────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Moving between pages: the bar stays put, its marker slides, the page turns. */
+  @view-transition {
+    navigation: auto;
+  }
+  main {
+    view-transition-name: page;
+  }
+  /* Only one of these has a box at any width; the other is display: contents. */
+  .js .masthead,
+  .js .masthead nav {
+    view-transition-name: nav;
+  }
+  .nav-mark {
+    view-transition-name: nav-mark;
+  }
+  ::view-transition-group(nav-mark) {
+    animation-duration: 0.45s;
+    animation-timing-function: var(--glide);
+  }
+  ::view-transition-old(page) {
+    animation: page-out 0.16s ease both;
+  }
+  ::view-transition-new(page) {
+    animation: page-in 0.55s 0.06s var(--glide) both;
+  }
+
+  /* The invitation settles onto the paper, crest first. */
+  .invitation-hero > * {
+    animation: settle 0.9s var(--glide) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  .invitation-hero > :nth-child(2) {
+    --i: 1.5;
+  }
+  .invitation-hero > :nth-child(3) {
+    --i: 2.5;
+  }
+  .invitation-hero > :nth-child(4) {
+    --i: 4;
+  }
+  .invitation-hero > :nth-child(5) {
+    --i: 5;
+  }
+  .invitation-hero > :nth-child(6) {
+    --i: 6;
+  }
+  .invitation-hero > :nth-child(7) {
+    --i: 7;
+  }
+  .invitation-hero > :nth-child(8) {
+    --i: 8.5;
+  }
+
+  /* The evening unfolds: each stop is reached in turn. */
+  .tl-item {
+    --d: 0.15s;
+  }
+  .tl-item:nth-child(2) {
+    --d: 0.4s;
+  }
+  .tl-item:nth-child(3) {
+    --d: 0.65s;
+  }
+  .tl-item:nth-child(4) {
+    --d: 0.9s;
+  }
+  .tl-item::before {
+    animation: draw-line 0.35s var(--d) linear both;
+    transform-origin: top;
+  }
+  .tl-item::after {
+    animation: pop 0.5s var(--d) var(--glide) both;
+  }
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(10px);
+  }
+}
+@keyframes draw-line {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .nav-mark {
+    background: LinkText;
   }
 }
 
@@ -628,7 +830,7 @@ h3 {
   .js .masthead nav,
   .masthead nav,
   .site-footer nav,
-  .map-actions,
+  .prose a.cta-button,
   .skip-link {
     display: none;
   }

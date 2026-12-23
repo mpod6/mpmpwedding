@@ -83,6 +83,33 @@ test("navigation reaches every section", async ({ page }) => {
   await expect(page.locator(".masthead a[aria-current]")).toHaveText("Travel")
 })
 
+test("the whole menu can be reached on a phone held sideways", async ({ page }) => {
+  await page.setViewportSize({ width: 667, height: 375 })
+  await page.goto("/lodging")
+  await page.getByRole("button", { name: "Menu" }).click()
+  const last = page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Registry" })
+  await last.scrollIntoViewIfNeeded()
+  await expect(last).toBeInViewport({ ratio: 0.95 })
+})
+
+test("jumping to a section clears the pinned menu bar", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.goto("/travel")
+  await page.getByRole("link", { name: "via Train" }).click()
+  const top = await page.locator("h2", { hasText: /train/i }).first().boundingBox()
+  expect(top!.y).toBeGreaterThan(62)
+  expect(top!.y).toBeLessThan(200)
+})
+
+test("button text stays readable on hover", async ({ page }) => {
+  await page.goto("/schedule")
+  const button = page.getByRole("link", { name: "Add to Calendar" })
+  await button.hover()
+  await expect(button).toHaveCSS("color", "rgb(255, 250, 240)")
+})
+
 test("links are reachable without JavaScript", async ({ browser, baseURL }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL })
   const page = await ctx.newPage()
