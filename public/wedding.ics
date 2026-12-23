@@ -5,12 +5,17 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:wedding-20270828@mpmp.wedding
-DTSTAMP:20260711T000000Z
+DTSTAMP:20261223T000000Z
+SEQUENCE:1
 DTSTART:20270828T213000Z
 DTEND:20270829T043000Z
 SUMMARY:Marisa & Max's Wedding
 LOCATION:The Estate at Three Village Inn\, 150 Main St\, Stony Brook\, NY 
  11790
+GEO:40.919154;-73.148234
+X-APPLE-STRUCTURED-LOCATION;VALUE=URI;X-ADDRESS="150 Main St, Stony Brook,
+  NY 11790";X-APPLE-RADIUS=100;X-TITLE="The Estate at Three Village Inn":g
+ eo:40.919154,-73.148234
 DESCRIPTION:The order of the evening:\n5:30 - 6:00 pm | Ceremony\n6:00 - 7
  :00 pm | Cocktail Hour\n7:00 - 11:00 pm | Reception\n11:00 pm - 12:30 am
   | Afterparty\n\nAll the details: https://mpmp.wedding

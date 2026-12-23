@@ -83,6 +83,21 @@ test("navigation reaches every section", async ({ page }) => {
   await expect(page.locator(".masthead a[aria-current]")).toHaveText("Travel")
 })
 
+test("Our Story sets text beside its photos when there is room", async ({ page }) => {
+  await page.goto("/ourstory")
+  const { width } = page.viewportSize()!
+  for (const pair of await page.locator(".beside").all()) {
+    const text = (await pair.locator("p").first().boundingBox())!
+    const photo = (await pair.locator("img").boundingBox())!
+    if (width >= 1088) {
+      expect(Math.abs(text.y + text.height / 2 - photo.y - photo.height / 2)).toBeLessThan(4)
+      expect(text.x + text.width <= photo.x || photo.x + photo.width <= text.x).toBe(true)
+    } else {
+      expect(photo.y).toBeGreaterThanOrEqual(text.y + text.height)
+    }
+  }
+})
+
 test("the whole menu can be reached on a phone held sideways", async ({ page }) => {
   await page.setViewportSize({ width: 667, height: 375 })
   await page.goto("/lodging")
@@ -116,6 +131,14 @@ test("links are reachable without JavaScript", async ({ browser, baseURL }) => {
   await page.goto("/")
   await expect(page.locator(".masthead a", { hasText: "Travel" })).toBeVisible()
   await ctx.close()
+})
+
+test("map buttons open the inn's own listings, not a text search", async ({ page }) => {
+  await page.goto("/travel")
+  const query = async (name: string) =>
+    new URL((await page.getByRole("link", { name }).getAttribute("href"))!).searchParams
+  expect((await query("Google Maps")).get("query_place_id")).toBe("ChIJ1UAOXsU-6IkRnyX0DBsdkF4")
+  expect((await query("Apple Maps")).get("place-id")).toBe("ID0F2423FDC5DE867")
 })
 
 test("calendar file and Google link agree with the schedule page", async ({ page, request }) => {

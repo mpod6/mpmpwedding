@@ -4,17 +4,21 @@ import remarkBreaks from "remark-breaks"
 import rehypeCallouts from "rehype-callouts"
 import rehypeRaw from "rehype-raw"
 import rehypeRemoveComments from "rehype-remove-comments"
-import { visit } from "unist-util-visit"
+import { visitParents } from "unist-util-visit-parents"
 
-// Photos show at most 58rem (928px) wide, so don't send guests anything bigger than
-// a sharp screen needs. The first photo on a page loads right away, the rest on scroll.
+// Tell browsers how wide each photo shows (see .beside and .prose p > img in global.css),
+// so guests never download more than their screen needs. The first photo on a page loads
+// right away, the rest on scroll.
 const rehypePhotoSizes = () => (tree) => {
   let first = true
-  visit(tree, "element", (node) => {
+  visitParents(tree, "element", (node, parents) => {
     if (node.tagName !== "img" || /^\/|^https?:/.test(node.properties.src)) return
+    const beside = parents.some((p) => p.properties?.className?.includes("beside"))
     Object.assign(node.properties, {
-      widths: [480, 768, 960, 1280, 1856],
-      sizes: "(min-width: 60.5rem) 58rem, calc(100vw - 2.5rem)",
+      widths: [480, 768, 960, 1440],
+      sizes: beside
+        ? "(min-width: 80rem) 36.5rem, (min-width: 68rem) 54vw, (min-width: 45rem) 42rem, calc(100vw - 1.25rem)"
+        : "(min-width: 53rem) 50rem, calc(100vw - 1.25rem)",
       ...(first && { loading: "eager", fetchpriority: "high" }),
     })
     first = false

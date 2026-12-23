@@ -8,8 +8,8 @@ description: Local and Out of State travel advice
 <p class="centered"> Our wedding will be hosted at The Estate at Three Village Inn · 150 Main Street, Stony Brook, NY 11790 </p>
 
 <div class="map-actions">
-  <a class="cta-button" href="https://www.google.com/maps/search/?api=1&query=Three+Village+Inn+150+Main+St+Stony+Brook+NY+11790" target="_blank" rel="noopener">Google Maps</a>
-  <a class="cta-button outline" href="https://maps.apple.com/?q=Three+Village+Inn&address=150+Main+St,+Stony+Brook,+NY+11790" target="_blank" rel="noopener">Apple Maps</a>
+  <a class="cta-button" href="https://www.google.com/maps/search/?api=1&query=Estate+at+Three+Village+Inn&query_place_id=ChIJ1UAOXsU-6IkRnyX0DBsdkF4" target="_blank" rel="noopener">Google Maps</a>
+  <a class="cta-button outline" href="https://maps.apple.com/place?place-id=ID0F2423FDC5DE867&address=150+Main+St,+Stony+Brook,+NY+11790&coordinate=40.919154,-73.148234&name=Three+Village+Inn" target="_blank" rel="noopener">Apple Maps</a>
 </div>
 
 <div class="info-cards">
