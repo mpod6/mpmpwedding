@@ -2,8 +2,6 @@ export const SITE = {
   names: "Marisa & Max",
   dateAndPlace: "August 28, 2027 · Stony Brook, NY",
   defaultDescription: "August 28, 2027 · The Estate at Three Village Inn · Stony Brook, NY",
-  // Carried over from the Quartz site. Set to "" to remove visitor analytics.
-  plausibleDomain: "mpmp.wedding",
 }
 
 export const NAV = [

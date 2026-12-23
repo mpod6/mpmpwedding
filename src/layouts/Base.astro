@@ -43,14 +43,6 @@ const preview = new URL("/og-image.png", Astro.site).href
     <script is:inline>
       document.documentElement.classList.add("js")
     </script>
-    {SITE.plausibleDomain && (
-      <script
-        is:inline
-        defer
-        data-domain={SITE.plausibleDomain}
-        src="https://plausible.io/js/script.js"
-      />
-    )}
   </head>
   <body class:list={{ home: path === "/" }}>
     <a class="skip-link" href="#main">

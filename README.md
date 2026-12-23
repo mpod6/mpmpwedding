@@ -38,7 +38,7 @@ npm run build && npm test
 | Path                     | What                                                                      |
 | ------------------------ | ------------------------------------------------------------------------- |
 | `content/`               | page text and photos                                                      |
-| `src/site.ts`            | menu, homepage cards, analytics                                           |
+| `src/site.ts`            | menu, homepage cards                                                      |
 | `src/styles/global.css`  | colors, type, layout                                                      |
 | `public/`                | files served as they are: calendar file, crest, icons, link-preview image |
 | `netlify/functions/`     | RSVP backend (written, not launched)                                      |

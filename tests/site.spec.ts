@@ -15,7 +15,6 @@ for (const path of pages) {
     page.on("response", (r) => {
       if (r.status() >= 400) problems.push(`${r.status()} ${r.url()}`)
     })
-    await page.route("https://plausible.io/**", (r) => r.fulfill({ body: "" }))
     await page.goto(path)
 
     await expect(page.locator("h1")).toHaveCount(1)
