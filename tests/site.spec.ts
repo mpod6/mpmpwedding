@@ -19,7 +19,6 @@ for (const path of pages) {
     await page.goto(path)
 
     await expect(page.locator("h1")).toHaveCount(1)
-    await expect(page.locator("main")).not.toContainText(/\[\[|\]\]|SCAFFOLD|✎/)
 
     for (const img of await page.locator("img").all()) {
       await img.scrollIntoViewIfNeeded()
@@ -27,6 +26,10 @@ for (const path of pages) {
         .poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth))
         .toBeGreaterThan(0)
     }
+
+    const pills = page.locator(".menu-button:visible, .nav-rsvp")
+    const tops = await pills.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().top))
+    expect(Math.max(...tops) - Math.min(...tops), "header stays on one row").toBeLessThan(5)
 
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

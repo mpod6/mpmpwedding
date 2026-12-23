@@ -8,9 +8,14 @@ Edit the file in `content/` (Obsidian or GitHub's web editor both work). `conten
 
 - **Photos:** put the file in `content/assets/` and write `![What the photo shows](./assets/photo.jpg)`.
   Resizing and compression are automatic. Obsidian's `![[photo.jpg]]` form does not work here.
+  Use JPG or PNG (export iPhone HEIC photos first) and a filename with no spaces.
 - **Vine divider:** `---` on its own line. **Boxed note:** `> [!info]` or `> [!tip] Title`.
 - **Hide a page:** add `draft: true` to the top block. **Add it to the menu:** `src/site.ts`.
 - `<!-- comments -->` never reach the published site (but are visible in the GitHub repo).
+  Obsidian's `%%comments%%` do not work.
+- **New pages:** name the file in lowercase with no spaces.
+- If something is written in a way the site can't show, the build stops with a message and the
+  current site stays up.
 - If the schedule changes, also update the Google Calendar link in `schedule.md` and `public/wedding.ics`.
 
 ## Publishing costs credits

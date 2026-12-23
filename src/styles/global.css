@@ -181,16 +181,16 @@ main:focus {
   }
   .js .menu-button {
     display: block;
-    order: 2;
+    order: 1;
+    margin-left: auto;
     min-height: 2.75rem;
     font: 600 0.95rem/1.4 var(--font-header);
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
   .js .masthead a.nav-rsvp {
-    order: 1;
-    margin-left: auto;
-    margin-right: 0.6rem;
+    order: 2;
+    margin-left: 0.6rem;
     min-height: 2.75rem;
     font-size: 0.95rem;
     line-height: 1.6;
@@ -210,6 +210,22 @@ main:focus {
     border-bottom: 1px solid var(--line);
     font-size: 1.05rem;
     letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 30rem) {
+  .js .masthead {
+    padding-inline: 1rem;
+  }
+  .js .wordmark-names {
+    font-size: 1.45rem;
+  }
+  .js .menu-button,
+  .js .masthead nav a.nav-rsvp {
+    padding-inline: 0.75rem;
+  }
+  .js .masthead a.nav-rsvp {
+    margin-left: 0.4rem;
   }
 }
 
@@ -262,7 +278,7 @@ main {
   text-decoration-thickness: 1px;
   text-decoration-color: color-mix(in srgb, var(--burgundy) 45%, transparent);
   text-underline-offset: 0.2em;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .prose a:hover {
   color: var(--burgundy-dark);
@@ -276,6 +292,7 @@ h3 {
   font-family: var(--font-header);
   text-align: center;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 .page-title {
   margin: 2rem 0 1.6rem;
@@ -372,7 +389,7 @@ h3 {
 /* ── Buttons and cards ───────────────────────────────────────────────────── */
 .prose a.cta-button {
   display: inline-block;
-  padding: 0.75rem 2rem;
+  padding: 0.75rem min(2rem, 6vw);
   background: var(--burgundy);
   border: 1px solid var(--burgundy);
   border-radius: 2.5rem;
@@ -404,7 +421,7 @@ h3 {
 .info-cards,
 .prose .card-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
   gap: 0.9rem;
   margin: 0.6rem 0 1rem;
   padding: 0;
@@ -500,6 +517,9 @@ h3 {
   font: italic 500 1.75rem/1.2 var(--font-header);
 }
 @media (max-width: 34rem) {
+  .schedule-day {
+    letter-spacing: 0.04em;
+  }
   .prose .timeline {
     padding-left: 1.6rem;
   }
@@ -512,6 +532,7 @@ h3 {
   }
   .tl-time {
     text-align: left;
+    white-space: normal;
   }
 }
 
@@ -604,6 +625,7 @@ h3 {
 }
 
 @media print {
+  .js .masthead nav,
   .masthead nav,
   .site-footer nav,
   .map-actions,
