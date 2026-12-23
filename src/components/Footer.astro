@@ -1,0 +1,20 @@
+---
+import { NAV, RSVP } from "../site"
+---
+
+<footer class="site-footer">
+  <p>
+    <span class="nowrap">Marisa &amp; Max ·</span>{" "}
+    <span class="nowrap">August 28, 2027 ·</span>{" "}
+    <span class="nowrap">Stony Brook, New York</span>
+  </p>
+  <nav aria-label="Footer">
+    <ul>
+      {[...NAV, RSVP].map((l) => (
+        <li>
+          <a href={l.href}>{l.text}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</footer>

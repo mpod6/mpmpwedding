@@ -4,18 +4,7 @@ description: August 28, 2027 · The Estate at Three Village Inn · Stony Brook, 
 ---
 
 <div class="invitation-hero">
-<img
-  src="/botanical-crest.svg"
-  alt="Botanical crest"
-  style="
-    display:block;
-    width: clamp(160px, 30vw, 256px);
-    max-width:100%;
-    height:auto;
-    margin-inline:auto;
-    object-fit:contain;
-  "
-/>
+  <img class="hero-crest" src="/crest.svg" alt="" width="500" height="200" />
   <p class="hero-eyebrow">Together with their Families</p>
   <h1 class="hero-names">Marisa <span class="amp">&amp;</span> Max</h1>
   <p class="hero-invite">joyfully invite you to celebrate with them</p>

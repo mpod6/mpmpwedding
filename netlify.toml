@@ -1,10 +1,23 @@
-# Headers only — build command & publish directory remain governed by the
-# Netlify UI settings. This restores the site-wide "stay out of search engines"
-# behavior (the old `meta-robots` frontmatter was decorative; Quartz never
-# emitted it as a real meta tag). Delete this block if you ever WANT the site
-# indexed by Google.
+# These build settings override the ones in the Netlify UI, so switching site
+# generators (or switching back) only takes a merge.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
 
 [[headers]]
   for = "/*"
   [headers.values]
+    # Keep the site out of search engines.
     X-Robots-Tag = "noindex"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+
+# Filenames in here change whenever their contents do, so browsers can keep them.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

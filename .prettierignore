@@ -1,3 +1,6 @@
-public
+dist
+.astro
 node_modules
-.quartz-cache
+content
+reference
+package-lock.json

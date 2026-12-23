@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from "astro:content"
+import Base from "../layouts/Base.astro"
+import { HOME_LINKS } from "../site"
+
+export async function getStaticPaths() {
+  const pages = await getCollection("pages", ({ data }) => !data.draft)
+  return pages.map((page) => ({
+    params: { slug: page.id === "index" ? undefined : page.id },
+    props: { page },
+  }))
+}
+
+const { page } = Astro.props
+const { Content } = await render(page)
+const isHome = page.id === "index"
+---
+
+<Base
+  title={page.data.title}
+  description={page.data.description}
+  path={isHome ? "/" : `/${page.id}`}
+>
+  <article class="prose">
+    {!isHome && <h1 class="page-title">{page.data.title}</h1>}
+    <Content />
+    {isHome && (
+      <ul class="card-row">
+        {HOME_LINKS.map((l) => (
+          <li>
+            <a class="card" href={l.href}>
+              {l.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </article>
+</Base>

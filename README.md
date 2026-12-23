@@ -1,17 +1,40 @@
-# Quartz v5
+# mpmp.wedding
 
-> “[One] who works with the door open gets all kinds of interruptions, but [they] also occasionally gets clues as to what the world is and what might be important.” — Richard Hamming
+Built with [Astro](https://astro.build), hosted on Netlify. Pages are plain Markdown in `content/`.
 
-Quartz is a set of tools that helps you publish your [digital garden](https://jzhao.xyz/posts/networked-thought) and notes as a website for free.
+## Editing a page
 
-🔗 Read the documentation and get started: https://quartz.jzhao.xyz/
+Edit the file in `content/` (Obsidian or GitHub's web editor both work). `content/travel.md` is mpmp.wedding/travel.
 
-[Join the Discord Community](https://discord.gg/cRFFHYye7t)
+- **Photos:** put the file in `content/assets/` and write `![What the photo shows](./assets/photo.jpg)`.
+  Resizing and compression are automatic. Obsidian's `![[photo.jpg]]` form does not work here.
+- **Vine divider:** `---` on its own line. **Boxed note:** `> [!info]` or `> [!tip] Title`.
+- **Hide a page:** add `draft: true` to the top block. **Add it to the menu:** `src/site.ts`.
+- `<!-- comments -->` never reach the published site (but are visible in the GitHub repo).
+- If the schedule changes, also update the Google Calendar link in `schedule.md` and `public/wedding.ics`.
 
-## Sponsors
+## Publishing costs credits
 
-<p align="center">
-  <a href="https://github.com/sponsors/jackyzha0">
-    <img src="https://cdn.jsdelivr.net/gh/jackyzha0/jackyzha0/sponsorkit/sponsors.svg" />
-  </a>
-</p>
+Every push or merge to `v5` publishes the site and uses 15 of the 300 free Netlify credits per month.
+At zero, **the site goes offline** until the next cycle. So collect edits on a branch and merge them
+together; pull request previews are free. Putting `[skip netlify]` in the last commit message of a push skips publishing.
+
+## Running it locally
+
+```
+npm install
+npx playwright install chromium webkit   # once, for the tests
+npm run dev        # live preview at http://localhost:4321
+npm run build && npm test
+```
+
+## Layout
+
+| Path                     | What                                                                      |
+| ------------------------ | ------------------------------------------------------------------------- |
+| `content/`               | page text and photos                                                      |
+| `src/site.ts`            | menu, homepage cards, analytics                                           |
+| `src/styles/global.css`  | colors, type, layout                                                      |
+| `public/`                | files served as they are: calendar file, crest, icons, link-preview image |
+| `netlify/functions/`     | RSVP backend (written, not launched)                                      |
+| `reference/rsvp-widget/` | the RSVP form from the old site and notes for finishing it                |

@@ -11,7 +11,7 @@ draft: true
      <details class="faq-item"> pattern.
   3. When you're happy: remove the `draft: true` line above so the page
      publishes, and uncomment the FAQ entry in
-     plugins/wedding-nav/dist/components/index.js so it appears in the nav.
+     src/site.ts so it appears in the nav.
   Some answers are prefilled from facts already on the site — double-check
   them, they're marked with ✔.
 ═══════════════════════════════════════════════════════════════════════ -->

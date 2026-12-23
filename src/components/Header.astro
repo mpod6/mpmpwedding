@@ -1,0 +1,47 @@
+---
+import { NAV, RSVP, SITE } from "../site"
+interface Props {
+  path: string
+}
+const { path } = Astro.props
+const current = (href: string) => (href === path ? "page" : undefined)
+---
+
+<header class="masthead">
+  <a class="wordmark" href="/" aria-current={current("/")}>
+    <span class="wordmark-names">{SITE.names}</span>
+    <span class="wordmark-date">{SITE.dateAndPlace}</span>
+  </a>
+  <nav aria-label="Main">
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">
+      Menu
+    </button>
+    <ul id="menu">
+      {NAV.map((l) => (
+        <li>
+          <a href={l.href} aria-current={current(l.href)}>
+            {l.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="nav-rsvp" href={RSVP.href} aria-current={current(RSVP.href)}>
+      {RSVP.text}
+    </a>
+  </nav>
+</header>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>(".menu-button")
+  if (button) {
+    const setOpen = (open: boolean) => button.setAttribute("aria-expanded", String(open))
+    const isOpen = () => button.getAttribute("aria-expanded") === "true"
+    button.addEventListener("click", () => setOpen(!isOpen()))
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) {
+        setOpen(false)
+        button.focus()
+      }
+    })
+  }
+</script>

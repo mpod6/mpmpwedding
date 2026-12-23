@@ -1,6 +1,5 @@
 ---
 title: Dress Code
-aliases: dress-code
 ---
 
 Our dress code is [semi-formal](https://www.outfiten.com/what-is-the-semi-formal-dress-code-and-what-to-wear/), and our wedding colors are maroon and olive green!

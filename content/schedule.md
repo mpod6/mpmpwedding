@@ -1,36 +1,32 @@
 ---
 title: Schedule
-desc: Day-of Schedule
+description: Day-of Schedule
 ---
 
-<p class="schedule-day">Saturday, August 28, 2027 · The Estate at Three Village Inn</p>
+<p class="schedule-day"><span class="nowrap">Saturday, August 28, 2027 ·</span> <span class="nowrap">The Estate at Three Village Inn</span></p>
 
-<div class="timeline">
-  <div class="tl-item">
+<ol class="timeline">
+  <li class="tl-item">
     <p class="tl-time">5:30 – 6:00 pm</p>
-    <span class="tl-dot"></span>
     <p class="tl-title">Ceremony</p>
-  </div>
-  <div class="tl-item">
+  </li>
+  <li class="tl-item">
     <p class="tl-time">6:00 – 7:00 pm</p>
-    <span class="tl-dot"></span>
     <p class="tl-title">Cocktail Hour</p>
-  </div>
-  <div class="tl-item">
+  </li>
+  <li class="tl-item">
     <p class="tl-time">7:00 – 11:00 pm</p>
-    <span class="tl-dot"></span>
     <p class="tl-title">Reception</p>
-  </div>
-  <div class="tl-item">
+  </li>
+  <li class="tl-item">
     <p class="tl-time">11:00 pm – 12:30 am</p>
-    <span class="tl-dot"></span>
     <p class="tl-title">Afterparty</p>
-  </div>
-</div>
+  </li>
+</ol>
 
 ---
 
 <div class="map-actions">
-  <a class="cta-button" href="wedding.ics" download="marisa-and-max-wedding.ics">Add to Calendar</a>
-  <a class="cta-button outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Marisa%20%26%20Max%27s%20Wedding&dates=20270828T213000Z/20270829T050000Z&location=The%20Estate%20at%20Three%20Village%20Inn%2C%20150%20Main%20St%2C%20Stony%20Brook%2C%20NY%2011790&details=The%20order%20of%20the%20evening%3A%0A5%3A30%20%E2%80%93%206%3A00%20pm%20%C2%B7%20Ceremony%0A6%3A00%20%E2%80%93%207%3A00%20pm%20%C2%B7%20Cocktail%20Hour%0A7%3A00%20%E2%80%93%2011%3A00%20pm%20%C2%B7%20Reception%0A11%3A00%20pm%20%E2%80%93%201%3A00%20am%20%C2%B7%20Afterparty%0A%0AAll%20the%20details%3A%20https%3A%2F%2Fmpmp.wedding" target="_blank" rel="noopener">Google Calendar</a>
+  <a class="cta-button" href="/wedding.ics" download="marisa-and-max-wedding.ics">Add to Calendar</a>
+  <a class="cta-button outline" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Marisa%20%26%20Max%27s%20Wedding&dates=20270828T213000Z/20270829T043000Z&location=The%20Estate%20at%20Three%20Village%20Inn%2C%20150%20Main%20St%2C%20Stony%20Brook%2C%20NY%2011790&details=The%20order%20of%20the%20evening%3A%0A5%3A30%20%E2%80%93%206%3A00%20pm%20%C2%B7%20Ceremony%0A6%3A00%20%E2%80%93%207%3A00%20pm%20%C2%B7%20Cocktail%20Hour%0A7%3A00%20%E2%80%93%2011%3A00%20pm%20%C2%B7%20Reception%0A11%3A00%20pm%20%E2%80%93%2012%3A30%20am%20%C2%B7%20Afterparty%0A%0AAll%20the%20details%3A%20https%3A%2F%2Fmpmp.wedding" target="_blank" rel="noopener">Google Calendar</a>
 </div>
